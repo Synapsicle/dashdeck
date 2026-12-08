@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      // Protected economy fields are written by trusted Cloud Functions.
+      allow create, update, delete: if false;
+    }
+    match /cardCatalog/{levelId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /userInventory/{uid}/cards/{cardId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /userDiscoveries/{uid}/levels/{levelId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

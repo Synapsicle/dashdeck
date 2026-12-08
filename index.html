@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>DashDeck — Collect. Discover. Trade. Complete.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-mark">D</span>
+        <span><b>DASH</b><b class="brand-accent">DECK</b><small>GEOMETRY DASH COLLECTION</small></span>
+      </a>
+      <div class="nav-label">GAME</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-page="packs"><span>▣</span> Open Packs</button>
+        <button class="nav-item" data-page="collection"><span>▦</span> My Collection</button>
+        <button class="nav-item" data-page="index"><span>▤</span> Card Index</button>
+        <button class="nav-item" data-page="fusion"><span>✧</span> Card Fusion</button>
+      </nav>
+      <div class="nav-label">COMMUNITY</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-page="market"><span>◇</span> Marketplace <em>SOON</em></button>
+        <button class="nav-item" data-page="trading"><span>⇄</span> Trading <em>SOON</em></button>
+        <button class="nav-item" data-page="leaderboards"><span>♜</span> Leaderboards <em>SOON</em></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-pill"><i></i><span id="connection-label">Local demo mode</span></div>
+        <button class="profile-mini" id="account-button">
+          <span class="avatar">G</span><span><b id="account-name">Guest Player</b><small id="account-status">Local profile</small></span><span class="profile-more">⋯</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">D</span><b>DASHDECK</b></div>
+        <div class="breadcrumb"><span>GAME</span><b id="page-crumb">DASHBOARD</b></div>
+        <div class="topbar-right">
+          <div class="coin-balance"><span class="coin-icon">◈</span><b id="coin-count">500</b><small>COINS</small></div>
+          <button class="icon-button" id="sound-toggle" title="Toggle sound">♫</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div><div class="eyebrow">YOUR COLLECTION STARTS HERE</div><h1>Welcome back, <span id="welcome-name">Player</span>.</h1><p class="muted">Build your collection one demon at a time.</p></div>
+          <div class="level-chip"><span>PLAYER LEVEL</span><b id="player-level">01</b><div class="xp-track"><i id="xp-fill"></i></div><small id="xp-label">0 / 100 XP</small></div>
+        </div>
+        <div class="hero-banner">
+          <div class="hero-copy"><div class="eyebrow">THE HUNT BEGINS</div><h2>Every level has<br><span>a story.</span></h2><p>Open packs, discover levels, and chase the rarest finishes.</p><button class="primary-button" data-go="packs">OPEN A PACK <span>↗</span></button></div>
+          <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-cube">◆</div><div class="hero-glow"></div></div>
+          <div class="hero-tag">DASHDECK <b>SEASON 01</b></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">AT A GLANCE</div><h2>Your collection</h2></div><button class="text-button" data-go="collection">VIEW COLLECTION ↗</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon cyan">▦</span><small>CARDS OWNED</small><b id="stat-owned">0</b><span class="stat-foot">Unique card variants</span></article>
+          <article class="stat-card"><span class="stat-icon purple">◎</span><small>LEVELS DISCOVERED</small><b id="stat-discovered">0</b><span class="stat-foot">Permanent discoveries</span></article>
+          <article class="stat-card"><span class="stat-icon gold">✦</span><small>COLLECTION POINTS</small><b id="stat-points">0</b><span class="stat-foot">From card rarities</span></article>
+          <article class="stat-card"><span class="stat-icon pink">◈</span><small>COINS EARNED</small><b id="stat-earned">0</b><span class="stat-foot">Including duplicates</span></article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">FRESH PULLS</div><h2>Recently collected</h2></div><button class="text-button" data-go="collection">SEE ALL ↗</button></div>
+        <div class="card-row" id="recent-cards"><div class="empty-state">Your first card is waiting in a pack.</div></div>
+        <div class="notice"><span>ⓘ</span><div><b>Demo catalog</b><p>This build uses sample level records to demonstrate the game. Connect your approved GDDP data source before launch.</p></div></div>
+      </section>
+
+      <section class="page" id="page-packs">
+        <div class="page-intro"><div class="eyebrow">TAKE A CHANCE</div><h1>Booster packs</h1><p class="muted">Every pack is a new shot at a legendary pull. All card rolls are random.</p></div>
+        <div class="pack-grid" id="pack-grid"></div>
+        <div class="odds-panel"><div><div class="eyebrow">DROP RATES</div><h2>Know your odds.</h2><p class="muted">Rarity and finish are rolled independently. No pack guarantees a minimum rarity.</p></div><div class="odds-list" id="odds-list"></div></div>
+        <div class="notice"><span>⚑</span><div><b>Fair pack opening</b><p>In online mode, pack rolls must be generated by a trusted Firebase Cloud Function. The browser demo uses local random rolls and is not secure for a live economy.</p></div></div>
+      </section>
+
+      <section class="page" id="page-collection">
+        <div class="page-intro"><div class="eyebrow">YOUR PERSONAL ARCHIVE</div><h1>My collection</h1><p class="muted">Your discoveries remain recorded even if you trade or sell a card.</p></div>
+        <div class="collection-toolbar"><div class="tabs"><button class="tab active" data-collection-tab="owned">Owned cards</button><button class="tab" data-collection-tab="discovered">Discovered levels</button></div><input id="collection-search" class="search-input" placeholder="Search levels..."></div>
+        <div class="filter-row"><select id="rarity-filter"><option value="all">All rarities</option></select><select id="finish-filter"><option value="all">All finishes</option><option>Normal</option><option>Holographic</option><option>Gold</option><option>Prismatic</option></select><span id="collection-count" class="muted small"></span></div>
+        <div class="card-grid" id="collection-grid"></div>
+      </section>
+
+      <section class="page" id="page-index">
+        <div class="page-intro"><div class="eyebrow">THE MASTER CATALOG</div><h1>Card index</h1><p class="muted">Browse the levels available in the connected catalog.</p></div>
+        <div class="collection-toolbar"><div class="index-summary"><b id="index-total">0</b><span>LEVELS IN CATALOG</span></div><input id="index-search" class="search-input" placeholder="Search name or creator..."></div>
+        <div class="card-grid" id="index-grid"></div>
+      </section>
+
+      <section class="page" id="page-fusion">
+        <div class="page-intro"><div class="eyebrow">UPGRADE YOUR FINISHES</div><h1>Card fusion</h1><p class="muted">Sacrifice three matching cards to upgrade the finish of your chosen card.</p></div>
+        <div class="fusion-layout"><div class="fusion-explainer"><div class="fusion-symbol">✧</div><h2>Four finishes.<br>One collection.</h2><p>Choose a target card and three additional cards with the same rarity and current finish. The materials can be any levels. Fusion is guaranteed.</p><div class="fusion-recipe"><div><span>NORMAL</span><b>→</b><span>HOLOGRAPHIC</span></div><div><span>HOLOGRAPHIC</span><b>→</b><span>GOLD</span></div><div><span>GOLD</span><b>→</b><span>PRISMATIC</span></div></div></div><div class="fusion-workbench"><div class="eyebrow">FUSION WORKBENCH</div><label for="fusion-target">TARGET CARD</label><select id="fusion-target"><option value="">Choose a card...</option></select><label>THREE MATERIAL CARDS</label><div id="fusion-materials" class="material-list"><p class="muted">Choose a target to see eligible materials.</p></div><button id="fusion-button" class="primary-button wide" disabled>FUSE CARDS <span>✧</span></button><p class="small muted">The target card is kept. Three other cards are consumed. No coin cost.</p></div></div>
+      </section>
+
+      <section class="page" id="page-market">
+        <div class="page-intro"><div class="eyebrow">PLAYER-DRIVEN ECONOMY</div><h1>Marketplace</h1><p class="muted">Buy and sell cards with other collectors.</p></div><div class="coming-soon"><span>◇</span><h2>Trading floor under construction</h2><p>Public listings, purchases, listing locks, and sale history will be enabled after secure server-side marketplace functions are deployed.</p></div>
+      </section>
+      <section class="page" id="page-trading">
+        <div class="page-intro"><div class="eyebrow">COLLECT TOGETHER</div><h1>Trading</h1><p class="muted">Make offers and exchange cards with other players.</p></div><div class="coming-soon"><span>⇄</span><h2>Player trading is coming next</h2><p>Direct trades require server-validated ownership, mutual confirmation, and atomic card transfers.</p></div>
+      </section>
+      <section class="page" id="page-leaderboards">
+        <div class="page-intro"><div class="eyebrow">THE TOP COLLECTORS</div><h1>Leaderboards</h1></div><div class="coming-soon"><span>♜</span><h2>Rankings are not live yet</h2><p>Leaderboards will be connected after player profiles and server-calculated collection scores are in place.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close">×</button><div id="modal-content"></div></div></div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
